@@ -63,6 +63,11 @@ The continuous-integration workflow (`.github/workflows/verify.yml`) runs the ch
 
 The Lean file formalizes the algebraic steps: the Laguerre inequality argument, the centrosymmetric determinant splitting and its Toeplitz form, the sign-conjugation and Weyl-kernel identities, and the Morse-Bott Hessian computation. The Weyl integration formula, the Morse-Bott lemma and the odd-size splitting used for U(3) are classical or cited inputs and are not formalized.
 
+## Versions
+
+- `v1.0.0` holds the manuscript exactly as it was reviewed (`paper/main.pdf`, SHA-256 `eff91ac26ac86115bd4a924fb27d7f7ae1f7f73d8e2bfdef07c1f7b558f4659c`). Its author line is an internal working label.
+- `v1.0.1` replaces that author line with the author's name, affiliation and contact address, and rebuilds the PDF. Nothing else in the manuscript changed: the extracted text of the two PDFs differs in that one line only. The Lean, verifier and test files are byte-identical in both tags.
+
 ## License
 
 Code and Lean proofs: MIT (see `LICENSE`). Manuscript (`paper/`): CC-BY-4.0.
