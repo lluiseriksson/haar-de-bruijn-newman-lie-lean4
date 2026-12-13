@@ -1,0 +1,51 @@
+PASS Z0 AST verify_zero_float.py = (0,0,0)   (0, 0, 0)
+PASS Z0 AST dbn_exact.py = (0,0,0)   (0, 0, 0)
+PASS Z1a U(1) moments = binom(2n,n)/4^n (n<=15)
+PASS Z1b SU(2) moments of Tr U = Catalan(n) (n<=15)
+PASS Z1c Bessel weight moments: nu=0 <-> U(1), nu=1 <-> SU(2)/2  (n<=15)
+PASS Z1d SO(2) law = 2 x U(1) law
+PASS Z1e Sp(1) = SU(2) (moments to degree 20)
+PASS Z1f SO(4) law = product of two independent SU(2) traces: m_2n = Catalan(n)^2
+PASS Z1g normalisation M_G(0) = 1 for all tested groups
+PASS Z2a E[Re Tr U] = 0 for all 18 groups (no invariant vector in the defining rep)
+PASS Z2b some odd moment E[(Re Tr U)^k] != 0 (k <= N) for SU(3), SU(5), SO(3), SO(5), SO(7)   SU(3): E[x^3] = 1/4, SU(5): E[x^5] = 1/16, SO(3): E[x^3] = 1, SO(5): E[x^5] = 1, SO(7): E[x^7] = 1
+PASS Z2c all odd moments up to 7 vanish whenever -I in G
+PASS Z2d exact values E[(ReTr)^3]: SU(3) = 1/4, SO(3) = 1
+PASS Z3 M_U(2)(z) = M_SO(3)(z/2) M_SO(3)(-z/2) to degree 24
+PASS Z3 M_U(4)(z) = M_SO(5)(z/2) M_SO(5)(-z/2) to degree 24
+PASS Z3 M_U(6)(z) = M_SO(7)(z/2) M_SO(7)(-z/2) to degree 24
+PASS Z4 U(2): Laguerre L_0(77/25) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -2.71396e-2 (truncation error <= 3.36875e-104)
+PASS Z4 U(4): Laguerre L_0(116/25) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -1.37220e-4 (truncation error <= 1.77725e-100)
+PASS Z4 SU(4): Laguerre L_0(69/20) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -2.36879e-3 (truncation error <= 8.04504e-58)
+PASS Z4 Sp(2): Laguerre L_0(13/5) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -4.04451e-3 (truncation error <= 8.75052e-56)
+PASS Z4 SO(4): Laguerre L_0(181/100) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -7.09138e-2 (truncation error <= 1.35493e-49)
+PASS Z4 O(2): Laguerre L_0(19/10) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -2.42356e-1 (truncation error <= 1.35196e-72)
+PASS Z4 O(4): Laguerre L_0(271/100) < 0  => Haar law of Re Tr U not Lee-Yang   L <= -1.24895e-2 (truncation error <= 5.52111e-54)
+PASS Z5 Lambda(nu=-1/4) > -2.8255337e0   [L_{t0}(564/125) < 0]   L <= -8.75662e-11, err <= 3.09343e-55
+PASS Z5 Lambda(nu=0) > -2.4976848e0   [L_{t0}(3226/625) < 0]   L <= -1.14962e-10, err <= 3.18263e-58
+PASS Z5 Lambda(nu=1/2) > -2.3212352e0   [L_{t0}(3927/625) < 0]   L <= -4.66419e-11, err <= 1.11600e-59
+PASS Z5 Lambda(nu=1) > -2.3065337e0   [L_{t0}(73049/10000) < 0]  => Lambda(SU(2)) = Lambda(1)/4 > -23065337/40000000   L <= -1.33727e-11, err <= 2.10356e-59
+PASS Z5 Lambda(nu=2) > -2.4046088e0   [L_{t0}(23017/2500) < 0]   L <= -1.24883e-12, err <= 1.78985e-57
+PASS Z5 Lambda(nu=3) > -2.5565051e0   [L_{t0}(110031/10000) < 0]   L <= -2.14664e-13, err <= 4.53716e-55
+PASS Z5 Lambda(nu=5) > -2.9011513e0   [L_{t0}(18027/1250) < 0]   L <= -2.33427e-15, err <= 3.12099e-50
+PASS Z6 U(2): Lambda > 3/4 > 0  [L_{t0}(911/100) < 0]   L <= -4.15477e-4, err <= 4.30831e-47
+PASS Z6 O(2): Lambda > 1/5 > 0  [L_{t0}(457/250) < 0]   L <= -1.06949e-1, err <= 5.79132e-70
+PASS Z7 nu=1/2 recurrence 2t mu_{2k+2} + (2k+1) mu_{2k} = 2e^t (exact, k<=30, t-degree<=40)
+PASS Z8 scaling: Lambda(cX) = Lambda(X)/c^2 (tilted series identity; SU(2) Tr = 2 x semicircle)
+PASS Z9a det[a_{|j-k|}]_{2n} = det[a_{j-k}+a_{j+k+1}]_n det[a_{j-k}-a_{j+k+1}]_n (exact, n<=6, random rational a)
+PASS Z9b explicit similarity S^T T S = 2 diag(P+H, P-H), S = (pairing (n-1-j, n+j)) x [[I,I],[I,-I]] (n<=6)
+PASS Z9c n=1: e^{z/2}det[I-I] = M_SO(3)(z/2), e^{-z/2}det[I+I] = M_SO(3)(-z/2), product = M_U(2)(z) (deg 24)
+PASS Z9c n=2: e^{z/2}det[I-I] = M_SO(5)(z/2), e^{-z/2}det[I+I] = M_SO(5)(-z/2), product = M_U(4)(z) (deg 24)
+PASS Z9c n=3: e^{z/2}det[I-I] = M_SO(7)(z/2), e^{-z/2}det[I+I] = M_SO(7)(-z/2), product = M_U(6)(z) (deg 24)
+PASS Z9c n=4: e^{z/2}det[I-I] = M_SO(9)(z/2), e^{-z/2}det[I+I] = M_SO(9)(-z/2), product = M_U(8)(z) (deg 16)
+PASS Z10a SO(3),SO(5),SO(7): direct Weyl-density moments E[(Tr U)^k] (k<=8) = Bessel Toeplitz-minus-Hankel formula
+PASS Z10b U(2),U(3),U(4): direct Weyl-density moments E[(Re Tr U)^k] (k<=8) = Heine-Szego det[I_{j-k}(z)]
+PASS Z11a Tr(U0 X) = 0 for all X in so(2n+1)  (U0 = 2 e1 e1^T - I is critical; n<=5)
+PASS Z11b X^2 = [[-|u|^2, -u^T A],[A u, -u u^T + A^2]]  (exact block identity, n<=5)
+PASS Z11c Tr(U0 X^2) = -Tr(A^2) = |A|_F^2, > 0 iff A != 0: Hessian zero on u (dim 2n), positive definite on A in so(2n)
+PASS Z11d kernel = tangent space of {2vv^T - I} = RP^{2n}: d/ds(2v v^T) = U0 X_w with A = 0
+PASS Z12a odd centrosymmetric split det T_{2n+1} = det[(a_{j-k}+a_{j+k})w_k]_{n+1} det[a_{j-k}-a_{j+k}]_n (n<=5)
+PASS Z12b M_U(3)(z) = M_SO(4)(z/2) * 2I_1(z)/z and M_U(5)(z) = M_SO(6)(z/2) M_{O^-}(6)(z/2) (exact, degree 20)  => U(3) not Lee-Yang at t=0 (from Z4 SO(4))
+
+48/48 PASS
+exit=0

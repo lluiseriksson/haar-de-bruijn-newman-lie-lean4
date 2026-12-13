@@ -1,0 +1,73 @@
+
+==========================================================================================
+S1 [mp50] Lambda(nu), y*(nu)
+==========================================================================================
+nu = -0.45  Lambda = -3.9760763882021181980456965863601716100697732747789   y* = 3.81945930001608265296971565714
+nu =  -0.4  Lambda = -3.4289294703437619095047296622171383212890771790748   y* = 4.03132503078392597031880226693
+nu = -0.25  Lambda = -2.8255336384575474391798822148725857704974992233366   y* = 4.5120097293553913471185494797
+nu =     0  Lambda = -2.4976847060883369353385259507893944028753497575543   y* = 5.1615609799721069390628552677
+nu =  0.25  Lambda = -2.373364883408741449589883396049408823998246143373   y* = 5.74051914134942986666852872476
+nu =   0.5  Lambda = -2.3212350955463725442993129544351161081077141636607   y* = 6.28318530717958647692528676656
+nu =  0.75  Lambda = -2.304032219547910593901025012585557706785178655158   y* = 6.80244790868961483559140489538
+nu =     1  Lambda = -2.3065336048357661347326047360717292944242106971674   y* = 7.30485331564162622310999146174
+nu =  1.25  Lambda = -2.3212405751562270616960024982025571047260143747882   y* = 7.7942918549173403585986546646
+nu =   1.5  Lambda = -2.3440004735568894337633419452127106862802696881143   y* = 8.27331295437366560943818489449
+nu =     2  Lambda = -2.4046087186338189485785707776870945914932999791366   y* = 9.20677522035678867570390530723
+nu =     3  Lambda = -2.5565049878141803335751605793901604172195307375501   y* = 11.003053242160182155490564685
+nu =     5  Lambda = -2.9011512447897005578022397564859644445286158390769   y* = 14.4216267928864780447698840826
+nu =     8  Lambda = -3.4348451960040134491828823641547532992957073707462   y* = 19.3066813383382374415845842678
+
+Lambda(SU(2)) = Lambda(1)/4 = -0.57663340120894153368315118401793232360605267429185
+Lambda(U(1))  = Lambda(0)   = -2.4976847060883369353385259507893944028753497575543
+Lambda(SO(2)) = Lambda(0)/4 = -0.62442117652208423383463148769734860071883743938856
+Vandermonde SU(2), m = 0:  Lambda_m = Lambda(1)/4 = -0.576633401208941533683151184018
+Vandermonde SU(2), m = 1:  Lambda_m = Lambda(2)/4 = -0.601152179658454737144642694422
+Vandermonde SU(2), m = 2:  Lambda_m = Lambda(3)/4 = -0.639126246953545083393790144848
+Vandermonde SU(2), m = 4:  Lambda_m = Lambda(5)/4 = -0.725287811197425139450559939121
+Vandermonde SU(2), m = 7:  Lambda_m = Lambda(8)/4 = -0.858711299001003362295720591039
+
+max over grid at nu = 0.75; monotone decreasing for nu >= 1: True
+
+==========================================================================================
+S2 [mp50] nu = 1/2 closed-form characterisation
+==========================================================================================
+y*(1/2) - 2 pi = 0.0
+root a* of Re erf(sqrt a + i pi/sqrt a) = 0 : 2.3212350955463725442993129544351161081077141636607
+-Lambda(1/2) - a* = 2.8369e-51
+int_0^1 e^{Lambda x^2} cos(2 pi x) dx = 5.9979e-53
+
+==========================================================================================
+S3 [fp64] argument-principle zero count, nu = 1, R = 40
+==========================================================================================
+t = -2.200   zeros in |y|<40: 24   real: 24   non-real: 0
+t = -2.300   zeros in |y|<40: 24   real: 24   non-real: 0
+t = -2.310   zeros in |y|<40: 24   real: 20   non-real: 4
+t = -2.500   zeros in |y|<40: 24   real: 20   non-real: 4
+t = -3.000   zeros in |y|<40: 24   real: 20   non-real: 4
+
+==========================================================================================
+S4 [fp64] t = 0 Lee-Yang classification, y in [0, 30]
+==========================================================================================
+U(1): sign changes on (0,30] =  9, extremum violations: none
+U(2): sign changes on (0,30] =  0, extremum violations: none
+U(3): sign changes on (0,30] =  9, extremum violations: none
+U(4): sign changes on (0,30] =  0, extremum violations: none
+U(5): sign changes on (0,30] =  8, extremum violations: none
+U(6): sign changes on (0,30] =  0, extremum violations: none
+SU(2): sign changes on (0,30] = 18, extremum violations: none
+SU(4): sign changes on (0,30] =  0, extremum violations: none
+SU(6): sign changes on (0,30] = 16, extremum violations: none
+Sp(1): sign changes on (0,30] = 18, extremum violations: none
+Sp(2): sign changes on (0,30] =  0, extremum violations: none
+Sp(3): sign changes on (0,30] = 17, extremum violations: none
+Sp(4): sign changes on (0,30] =  0, extremum violations: none
+SO(2): sign changes on (0,30] = 19, extremum violations: none
+SO(4): sign changes on (0,30] =  0, extremum violations: none
+SO(6): sign changes on (0,30] = 18, extremum violations: none
+SO(8): sign changes on (0,30] =  0, extremum violations: none
+O(2): sign changes on (0,30] =  0, extremum violations: [np.float64(1.915), np.float64(5.085)]
+O(3): sign changes on (0,30] =  9, extremum violations: none
+O(4): sign changes on (0,30] =  0, extremum violations: [np.float64(2.745), np.float64(5.93)]
+O(5): sign changes on (0,30] =  9, extremum violations: none
+O(6): sign changes on (0,30] =  0, extremum violations: [np.float64(3.555), np.float64(6.76)]
+O(7): sign changes on (0,30] =  9, extremum violations: none

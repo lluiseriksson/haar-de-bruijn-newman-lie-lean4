@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\LP}{\mathcal{L}\mathcal{P}}
+\title{De Bruijn-Newman constants of Haar trace laws:\\ a center obstruction, positive constants, and the Bessel family}
+\author{ORO \#1 working group (staged draft for internal review)}
+\date{December 13, 2026}
+\begin{document}
+\sloppy
+\emergencystretch=3em
+\maketitle
+
+\begin{abstract}
+For a compactly supported law $\mu$ on $\mathbb{R}$ let $F_t(z)=\int e^{tx^2+zx}\,d\mu(x)$ and let $\Lambda(\mu)$ be the infimum of the $t$ for which every zero of $F_t$ is purely imaginary (the Lee-Yang property). We study $\Lambda$ for the law of $\operatorname{Re}\Tr U$ under Haar measure on the classical compact groups and for the Bessel family $(1-x^2)^{\nu-1/2}$, which contains the trace laws of $U(1)$ and $SU(2)$ and the coordinate laws of all spheres. We prove a center obstruction: Lee-Yang at $t=0$ forces $-I\in G$, so it fails for $SU(N)$ and $SO(N)$ with $N$ odd, and for $SO(2n+1)$ it fails for every $t$. A factorization $M_{U(2n)}(z)=M_{SO(2n+1)}(z/2)M_{SO(2n+1)}(-z/2)$, a special case of a Baik-Rains identity for which we give a self-contained proof by centrosymmetric block diagonalization, shows that it also fails for $U(2n)$. Exact rational Laguerre certificates show failure for $U(2),U(3),U(4),SU(4),Sp(2),SO(4),O(2),O(4)$ (for $U(3)$ via $M_{U(3)}(z)=M_{SO(4)}(z/2)\,2I_1(z)/z$) and give the positive constants $\Lambda(U(2))>3/4$ and $\Lambda(O(2))>1/5$. For $SU(2)$ we certify $-0.576633425<\Lambda\le 0$ and compute $\Lambda(SU(2))=-0.57663340120894153368\ldots$ to 50 digits. For the truncated Gaussian ($\nu=1/2$) every collision lies on $\pi\mathbb{Z}$, and $\Lambda(1/2)=-a^\ast$ with $\operatorname{Re}\operatorname{erf}(\sqrt{a^\ast}+i\pi/\sqrt{a^\ast})=0$. The function $\nu\mapsto\Lambda(\nu)$ is not monotone, and we conjecture $\Lambda(\nu)\sim-\nu/8$. An argument-principle count indicates that, among the groups tested, Lee-Yang at $t=0$ holds only in the Bessel cases $U(1)$, $SO(2)$, $SU(2)$.
+\end{abstract}
+
+\section{Definitions}
+Let $\mu$ be a probability law on $[-R,R]$ which is not a point mass, and set
+$F_t(z)=\int e^{tx^2+zx}d\mu(x)$. This is an entire function of exponential type. Its restriction $F_t(iy)$ is the Fourier transform of the tilted law, and $F_t(iy)=e^{-t\partial_y^2}F_0(iy)$.
+
+\begin{definition}
+$\mu$ is \emph{Lee-Yang at $t$} if all zeros of $F_t$ lie on $i\mathbb{R}$. The de Bruijn-Newman constant is $\Lambda(\mu)=\inf\{t: \mu \text{ is Lee-Yang at } t\}\in[-\infty,+\infty]$. For a compact group $G\subset U(N)$, $\Lambda(G)$ is the constant of the law of $\operatorname{Re}\Tr U$, $U$ Haar distributed.
+\end{definition}
+
+By de Bruijn's theorem the Lee-Yang set is an interval $[\Lambda,\infty)$. By Newman's theorem $\Lambda>-\infty$ for symmetric non-degenerate $\mu$ with super-Gaussian decay. Scaling gives $\Lambda(cX)=\Lambda(X)/c^2$.
+
+The Bessel family is $w_\nu(x)\propto(1-x^2)^{\nu-1/2}$ on $[-1,1]$, $\nu>-1/2$, with moments $m_{2n}=(1/2)_n/(\nu+1)_n$. Here $F_0(iy)\propto J_\nu(y)/y^\nu$, so $\Lambda(\nu)\le 0$. The value $\nu=(d-2)/2$ gives the coordinate law of the uniform measure on $S^{d-1}$. Moreover $\Lambda(U(1))=\Lambda(0)$, $\Lambda(SO(2))=\Lambda(0)/4$ and $\Lambda(SU(2))=\Lambda(1)/4$. The Vandermonde deformation $(4-\Tr^2)^m$ of $SU(2)$ has constant $\Lambda(m+1)/4$.
+
+\section{The center obstruction}
+\begin{theorem}\label{thm:center}
+If $\mu$ is Lee-Yang at some $t$, then $e^{tx^2}\mu$ is symmetric about the midpoint of its support. For $G\subset U(N)$ without invariant vectors in $\mathbb{C}^N$, the Haar law of $\operatorname{Re}\Tr U$ is Lee-Yang at $t=0$ only if $-I\in G$. In particular it is not Lee-Yang for $SU(N)$ and $SO(N)$ with $N$ odd. For $SO(2n+1)$ it is not Lee-Yang at any $t$, so $\Lambda(SO(2n+1))=+\infty$.
+\end{theorem}
+\begin{proof}
+$F_t$ has order at most one and is real on $\mathbb{R}$, so its imaginary zeros come in pairs $\pm iy_k$. In the Hadamard product the factors pair to $1+z^2/y_k^2$, hence $F_t(z)=e^{bz}E(z)$ with $E$ even. Uniqueness of the Laplace transform gives symmetry about $b$. At $t=0$ the mean is $\int\Tr U\,dU=0$, so $b=0$ and $\min\operatorname{Re}\Tr U=-N$. That minimum forces all eigenvalues to equal $-1$, i.e.\ $U=-I$.
+
+For $SO(2n+1)$ put $f(U)=\Tr U=\operatorname{Re}\Tr U$. The eigenvalues are $1,e^{\pm i\theta_1},\dots,e^{\pm i\theta_n}$, so $f=1+2\sum_j\cos\theta_j\in[1-2n,2n+1]$. The maximum $2n+1$ is attained only at $U=I$. The minimum $1-2n$ is attained exactly when $\theta_1=\dots=\theta_n=\pi$, that is, on $\mathcal{M}=\{2vv^{T}-I:\ |v|=1\}\cong\mathbb{RP}^{2n}$. Near $I$, $f(\exp X)=2n+1-\frac12\|X\|_F^2+O(|X|^4)$ for $X\in\mathfrak{so}(2n+1)$, a nondegenerate maximum. Lemma~\ref{lem:hess} below shows that $\mathcal{M}$ is a nondegenerate (Morse-Bott) critical manifold of codimension $\dim G-2n=n(2n-1)$. By the Morse-Bott lemma there are coordinates $(p,\xi)\in\mathcal{M}\times\mathbb{R}^{n(2n-1)}$ near $\mathcal{M}$ with $f=1-2n+\frac12|\xi|^2$, and Haar measure has a smooth positive density. Hence, with $\dim G=n(2n+1)$,
+\[
+\mu\big([1-2n,\,1-2n+\varepsilon]\big)\asymp\varepsilon^{n(2n-1)/2},\qquad \mu\big([2n+1-\varepsilon,\,2n+1]\big)\asymp\varepsilon^{n(2n+1)/2}\qquad(\varepsilon\to0).
+\]
+Suppose $e^{tx^2}\mu$ were symmetric about some point. The support is $[1-2n,2n+1]$, so the point is the midpoint $1$. On the support $e^{tx^2}$ lies between two positive constants, so symmetry would force $\varepsilon^{n(2n-1)/2}\asymp\varepsilon^{n(2n+1)/2}$, which fails as $\varepsilon\to0$ because $n\ge1$. This holds for every real $t$.
+\end{proof}
+
+\begin{lemma}[Transverse Hessian]\label{lem:hess}
+Let $U_0=\operatorname{diag}(1,-1,\dots,-1)=2e_1e_1^{T}-I\in SO(2n+1)$. Write $X\in\mathfrak{so}(2n+1)$ as
+\[
+X=\begin{pmatrix}0&-u^{T}\\ u&A\end{pmatrix},\qquad u\in\mathbb{R}^{2n},\quad A\in\mathfrak{so}(2n).
+\]
+Then $\Tr(U_0e^{X})=(1-2n)+\frac12\|A\|_F^2+O(|X|^3)$. The Hessian of $f$ at $U_0$ vanishes on the $u$-directions, which form the tangent space $T_{U_0}\mathcal{M}$ (dimension $2n$). It is positive definite on the transverse directions $A\in\mathfrak{so}(2n)$ (dimension $n(2n-1)$). The same holds at every point of $\mathcal{M}$.
+\end{lemma}
+\begin{proof}
+Expand $\Tr(U_0e^{X})=\Tr U_0+\Tr(U_0X)+\frac12\Tr(U_0X^2)+O(|X|^3)$ with $\Tr U_0=1-2n$. First, $U_0X=\begin{pmatrix}0&-u^{T}\\-u&-A\end{pmatrix}$, so $\Tr(U_0X)=-\Tr A=0$ and $U_0$ is critical. Second,
+\[
+X^2=\begin{pmatrix}-|u|^2&-u^{T}A\\ Au&-uu^{T}+A^2\end{pmatrix},
+\]
+hence
+\[
+\Tr(U_0X^2)=-|u|^2-\Tr(-uu^{T}+A^2)=-|u|^2+|u|^2-\Tr(A^2)=-\Tr(A^2)=\Tr(AA^{T})=\|A\|_F^2 .
+\]
+This is $0$ when $A=0$ and strictly positive when $A\ne0$. For the tangent space, let $v(s)=e_1+sw$ with $w\perp e_1$. Then $\frac{d}{ds}\big|_{0}(2vv^{T}-I)=2(e_1w^{T}+we_1^{T})=U_0X_w$, where $X_w$ has $u=-2w$ and $A=0$. Thus $T_{U_0}\mathcal{M}=\{A=0\}$ is exactly the null space of the Hessian. Finally, conjugation $U\mapsto gUg^{T}$ preserves $f$ and acts transitively on $\mathcal{M}$, which carries the statement to every point of $\mathcal{M}$.
+\end{proof}
+The identities of Lemma~\ref{lem:hess} are checked in exact rational arithmetic for $n\le5$ (items Z11a to Z11d of the verifier) and are formalized in Lean (\texttt{morse\_bott\_hessian}, \texttt{frob\_pos}, \texttt{morse\_bott\_tangent}).
+Exact nonzero odd moments confirm the asymmetry: $\mathbb{E}x^3=1/4$ for $SU(3)$, $\mathbb{E}x^5=1/16$ for $SU(5)$, $\mathbb{E}x^3=1$ for $SO(3)$, $\mathbb{E}x^5=1$ for $SO(5)$, $\mathbb{E}x^7=1$ for $SO(7)$.
+
+\begin{proposition}\label{prop:fact}
+$M_{U(2n)}(z)=M_{SO(2n+1)}(z/2)\,M_{SO(2n+1)}(-z/2)$ for all $z\in\mathbb{C}$, where $M_G(z)=\int_G e^{z\operatorname{Re}\Tr U}dU$. Equivalently, $\operatorname{Re}\Tr U_{2n}$ has the law of $(T-T')/2$ with $T,T'$ independent copies of $\Tr$ under Haar measure on $SO(2n+1)$. Consequently $F_{U(2n)}(iy)=|F_{SO(2n+1)}(iy/2)|^2\ge 0$, and $U(2n)$ is not Lee-Yang at $t=0$.
+\end{proposition}
+The identity is a special case of Baik and Rains \cite[Cor.~2.4, eq.~(2.21)]{BR}, combined with their Bessel evaluations (2.34), (2.37), (2.38) (equation numbers as in arXiv:math/9905083v3). There it is derived from orthogonal polynomials on the unit circle. We give an elementary proof by block diagonalization. Throughout, $I_m$ is the modified Bessel function, so $e^{(x/2)(w+w^{-1})}=\sum_{m\in\mathbb{Z}}I_m(x)w^m$, $I_{-m}=I_m$ and $I_m(-x)=(-1)^mI_m(x)$.
+
+\begin{lemma}[Centrosymmetric splitting]\label{lem:centro}
+Let $a_m$ ($m\in\mathbb{Z}$) be elements of a commutative ring with $a_{-m}=a_m$, and let $T=[a_{j-k}]_{0\le j,k<2n}$. Put $P=[a_{j-k}]_{0\le j,k<n}$ and $H=[a_{j+k+1}]_{0\le j,k<n}$. Then
+\[
+\det T=\det(P+H)\,\det(P-H)=\det[a_{j-k}+a_{j+k+1}]_{0\le j,k<n}\cdot\det[a_{j-k}-a_{j+k+1}]_{0\le j,k<n}.
+\]
+\end{lemma}
+\begin{proof}
+Reorder the basis as $f^{+}_j=e_{n+j}$, $f^{-}_j=e_{n-1-j}$ ($0\le j<n$), pairing the indices $j'$ and $2n-1-j'$. Then $\langle f^{+}_j,Tf^{+}_k\rangle=a_{j-k}$ and $\langle f^{-}_j,Tf^{-}_k\rangle=a_{k-j}=a_{j-k}$. Also $\langle f^{+}_j,Tf^{-}_k\rangle=a_{j+k+1}$ and $\langle f^{-}_j,Tf^{+}_k\rangle=a_{-(j+k+1)}=a_{j+k+1}$. So for the permutation matrix $\Pi$ of this reordering,
+\[
+\Pi^{T}T\,\Pi=\begin{pmatrix}P&H\\H&P\end{pmatrix}.
+\]
+With $L=\begin{pmatrix}I&0\\-I&I\end{pmatrix}$ and $R=\begin{pmatrix}I&0\\I&I\end{pmatrix}$, both of determinant $1$,
+\[
+L\begin{pmatrix}P&H\\H&P\end{pmatrix}R=\begin{pmatrix}P+H&H\\0&P-H\end{pmatrix}.
+\]
+Taking determinants proves the claim. Over $\mathbb{R}$ the same splitting is the orthogonal similarity $Q=2^{-1/2}\begin{pmatrix}I&I\\I&-I\end{pmatrix}$, with $Q^{T}\Pi^{T}T\Pi Q=\operatorname{diag}(P+H,P-H)$. It splits $\mathbb{R}^{2n}$ into vectors that are even and odd under the reflection $j'\mapsto 2n-1-j'$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fact}]
+\emph{Unitary side.} By the Weyl integration formula and Andr\'eief's identity (Heine-Szeg\H{o}), $\int_{U(N)}\prod_j g(e^{i\phi_j})\,dU=\det[\hat g_{j-k}]_{0\le j,k<N}$ for continuous $g$ on the circle. Here $\hat g_m=\frac1{2\pi}\int_{-\pi}^{\pi}g(e^{i\phi})e^{-im\phi}d\phi$. Since $e^{z\operatorname{Re}\Tr U}=\prod_j e^{z\cos\phi_j}$ and the Fourier coefficients of $e^{z\cos\phi}$ are $I_m(z)$,
+\[
+M_{U(N)}(z)=\det[I_{j-k}(z)]_{0\le j,k<N}\qquad(z\in\mathbb{C}).
+\]
+The normalization is $z$, not $z/2$, because $\operatorname{Re}\Tr U=\sum_j\cos\phi_j$.
+
+\emph{Orthogonal side.} The eigenvalues of $U\in SO(2n+1)$ are $1,e^{\pm i\theta_j}$, $\theta_j\in[0,\pi]$. The Weyl integration formula gives, for class functions, the density $c_n\prod_{j<k}(\cos\theta_j-\cos\theta_k)^2\prod_j\sin^2(\theta_j/2)$ on $[0,\pi]^n$. Telescoping $\sin((k+1+\tfrac12)\theta)-\sin((k+\tfrac12)\theta)=2\sin(\theta/2)\cos((k+1)\theta)$ gives $\sin((k+\frac12)\theta)=\sin(\theta/2)\big(1+2\sum_{m=1}^k\cos m\theta\big)$. The second factor is a polynomial of degree $k$ in $\cos\theta$ with leading coefficient $2^k$. Hence $\det[\sin((k+\frac12)\theta_j)]_{j,k<n}=\pm2^{n(n-1)/2}\prod_j\sin(\theta_j/2)\prod_{j<k}(\cos\theta_k-\cos\theta_j)$, and the density is $c_n'\det[\sin((k+\frac12)\theta_j)]^2$. Let $g$ be even and continuous. Andr\'eief's identity and $2\sin((j+\frac12)\theta)\sin((k+\frac12)\theta)=\cos((j-k)\theta)-\cos((j+k+1)\theta)$ give
+\[
+\begin{aligned}
+\mathbb{E}_{SO(2n+1)}\prod_{j=1}^n g(\theta_j)&=c_n''\det\Big[\int_0^\pi g(\theta)\big(\cos((j-k)\theta)-\cos((j+k+1)\theta)\big)\frac{d\theta}{\pi}\Big]_{0\le j,k<n}\\
+&=c_n''\det[\hat g_{j-k}-\hat g_{j+k+1}]_{0\le j,k<n}.
+\end{aligned}
+\]
+For $g\equiv1$ the matrix is the identity, because $j+k+1\ge1$. So $c_n''=1$. Now $\operatorname{Re}\Tr U=1+2\sum_j\cos\theta_j$. Taking $g(\theta)=e^{2w\cos\theta}$, so that $\hat g_m=I_m(2w)$, gives
+\[
+M_{SO(2n+1)}(w)=e^{w}\det[I_{j-k}(2w)-I_{j+k+1}(2w)]_{0\le j,k<n}\qquad(w\in\mathbb{C}),
+\]
+which is \cite[Thm.~2.2, eq.~(2.7)]{BR} for this symbol. Replace $w$ by $-w$ and use $I_m(-x)=(-1)^mI_m(x)$ together with $(-1)^{j+k+1}=-(-1)^{j-k}$. The entries become $(-1)^{j-k}\big(I_{j-k}(2w)+I_{j+k+1}(2w)\big)$, and conjugating by $\operatorname{diag}((-1)^j)$ removes the signs:
+\[
+M_{SO(2n+1)}(-w)=e^{-w}\det[I_{j-k}(2w)+I_{j+k+1}(2w)]_{0\le j,k<n}.
+\]
+
+\emph{Conclusion.} Apply Lemma~\ref{lem:centro} to $a_m=I_m(z)$ and set $w=z/2$:
+\[
+\begin{aligned}
+M_{SO(2n+1)}(\tfrac z2)\,M_{SO(2n+1)}(-\tfrac z2)&=e^{z/2}e^{-z/2}\det[I_{j-k}(z)-I_{j+k+1}(z)]_{n}\det[I_{j-k}(z)+I_{j+k+1}(z)]_{n}\\
+&=\det[I_{j-k}(z)]_{0\le j,k<2n}=M_{U(2n)}(z).
+\end{aligned}
+\]
+For the probabilistic form, note that $M_{SO(2n+1)}(-z/2)$ is the Laplace transform $\mathbb{E}\,e^{-zT'/2}$ of $-T'/2$. For real $y$, $M_{SO(2n+1)}(-iy/2)=\overline{M_{SO(2n+1)}(iy/2)}$, which gives $F_{U(2n)}(iy)=|F_{SO(2n+1)}(iy/2)|^2$. Finally, if all zeros of $M_{U(2n)}$ were imaginary, then so would be all zeros of the factor $M_{SO(2n+1)}(z/2)$. This would contradict Theorem~\ref{thm:center} at $t=0$.
+\end{proof}
+Lemma~\ref{lem:centro} is formalized in Lean for arbitrary commutative rings (\texttt{det\_centrosymmetric\_blocks}, \texttt{toeplitz\_det\_factor}), as are the sign conjugation (\texttt{det\_sign\_conj}) and both trigonometric identities (\texttt{weyl\_kernel\_SO\_odd}, \texttt{half\_sin\_step}). The verifier checks Lemma~\ref{lem:centro} and the explicit similarity exactly for $n\le6$ (Z9a, Z9b). It checks the two Bessel determinant evaluations and the full factorization as exact power series for $n=1,2,3$ (degree $24$) and $n=4$ (degree $16$) (Z9c, Z3). It checks both Weyl-integration inputs against direct torus integration of the moments, with no determinant formula, for $U(2),U(3),U(4)$ and $SO(3),SO(5),SO(7)$ (Z10a, Z10b).
+
+\begin{proposition}\label{prop:odd}
+Let $O^-(m)=O(m)\setminus SO(m)$ carry its normalized Haar measure. Then $M_{U(2n+1)}(z)=M_{SO(2n+2)}(z/2)\,M_{O^-(2n+2)}(z/2)$. For $n=1$, $M_{O^-(4)}(w)=I_0(2w)-I_2(2w)=I_1(2w)/w$, so
+\[
+M_{U(3)}(z)=M_{SO(4)}(\tfrac z2)\cdot\frac{2I_1(z)}{z}.
+\]
+\end{proposition}
+\begin{proof}
+For odd size, split about the central index. Use $b_0=e_n$ and $b_j=(e_{n+j}+e_{n-j})/\sqrt2$, $d_j=(e_{n+j}-e_{n-j})/\sqrt2$ for $1\le j\le n$. The computation of Lemma~\ref{lem:centro} gives, for $a_{-m}=a_m$,
+\[
+\det[a_{j-k}]_{0\le j,k\le 2n}=\det[(a_{j-k}+a_{j+k})w_k]_{0\le j,k\le n}\cdot\det[a_{j-k}-a_{j+k}]_{1\le j,k\le n},
+\]
+with $w_0=\frac12$ and $w_k=1$ for $k\ge1$. With $a_m=I_m(z)$, the two factors are $M_{SO(2n+2)}(z/2)$ and $M_{O^-(2n+2)}(z/2)$ by \cite[Thm.~2.2, eqs.~(2.5), (2.6)]{BR} for the symbol $e^{w\lambda}$. There the prefactor $g(1)g(-1)=e^{w}e^{-w}$ equals $1$. This is also \cite[Cor.~2.4]{BR} with $l=2n+1$. For $n=1$ the second determinant is $1\times1$, namely $I_0(z)-I_2(z)=2I_1(z)/z$.
+\end{proof}
+Since $2I_1(iy)/(iy)=2J_1(y)/y$ has only real zeros in $y$, the factor $M_{SO(4)}$ carries the failure, and its Laguerre certificate below shows that $U(3)$ is not Lee-Yang at $t=0$. The verifier checks the odd splitting exactly for $n\le5$, and the identities for $U(3)$ and $U(5)$ as power series to degree $20$ (Z12a, Z12b).
+
+\section{Exact Laguerre certificates}
+Every function in the Laguerre-P\'olya class satisfies $L=F'^2-FF''\ge0$ on $\mathbb{R}$. For real-rooted polynomials this is formalized in Lean. Hence $L_{t_0}(y_0)<0$ at a single rational point shows that $\mu$ is not Lee-Yang at $t_0$, and so $\Lambda>t_0$.
+
+We evaluate $F,F',F''$ from the exact series
+\[F_t(iy)=\sum_k\frac{(-1)^k y^{2k}}{(2k)!}\mu_{2k}(t),\qquad \mu_{2k}(t)=\sum_j \frac{t^j}{j!}m_{2k+2j},\]
+using rational moments. Truncation and tail errors are bounded via $|m_{2n}|\le R^{2n}$, so the computation is purely rational.
+
+\begin{theorem}
+The Haar law of $\operatorname{Re}\Tr U$ is not Lee-Yang at $t=0$ for $U(2)$, $U(4)$, $SU(4)$, $Sp(2)$, $SO(4)$, $O(2)$, $O(4)$, and, by Proposition~\ref{prop:odd}, for $U(3)$. Since the Lee-Yang set is the closed interval $[\Lambda,\infty)$ (closedness by Hurwitz's theorem), each of these groups has $\Lambda(G)>0$. Moreover $\Lambda(U(2))>3/4$, $\Lambda(O(2))>1/5$, and
+\[
+-0.576633425<\Lambda(SU(2))\le 0,\qquad \Lambda(\nu)>t_\nu \ \text{ for }\nu\in\{-\tfrac14,0,\tfrac12,1,2,3,5\},
+\]
+with $t_\nu$ as listed in Table~\ref{tab:bessel} (rounded down at the seventh decimal).
+\end{theorem}
+
+\section{The Bessel family}
+\begin{proposition}\label{prop:half}
+For $\nu=1/2$, $H_t(y)=\int_{-1}^1e^{tx^2}\cos(yx)\,dx$ satisfies $2tH_y=yH-2e^t\sin y$. Every double real zero therefore lies on $\pi\mathbb{Z}$. If $t$ solves $H_t(k\pi)=0$, then $k\pi$ is automatically a double zero.
+\end{proposition}
+Numerically the first collision is $k=2$, at $y^\ast=2\pi$. Completing the square then gives
+\[
+\Lambda(1/2)=-a^\ast,\qquad \operatorname{Re}\operatorname{erf}\Big(\sqrt{a^\ast}+\frac{i\pi}{\sqrt{a^\ast}}\Big)=0,\qquad a^\ast=2.3212350955463725442993129544\ldots
+\]
+
+\begin{table}[ht]\centering
+\begin{tabular}{lll}\toprule
+$\nu$ & $\Lambda(\nu)$ (50 digit run, first 28 digits shown) & $y^\ast$\\\midrule
+$-0.45$ & $-3.976076388202118198045696586$ & $3.81946$\\
+$-0.25$ & $-2.825533638457547439179882215$ & $4.51201$\\
+$0$ & $-2.497684706088336935338525951$ & $5.16156$\\
+$1/2$ & $-2.321235095546372544299312954$ & $2\pi$\\
+$0.75$ & $-2.304032219547910593901025013$ & $6.80245$\\
+$1$ & $-2.306533604835766134732604736$ & $7.30485$\\
+$2$ & $-2.404608718633818948578570778$ & $9.20678$\\
+$3$ & $-2.556504987814180333575160579$ & $11.00305$\\
+$5$ & $-2.901151244789700557802240$ & $14.42163$\\
+$8$ & $-3.434845196004013449182882$ & $19.30668$\\\bottomrule
+\end{tabular}
+\caption{De Bruijn-Newman constants of the Bessel family. In particular $\Lambda(SU(2))=\Lambda(1)/4=-0.57663340120894153368315118401793\ldots$}\label{tab:bessel}
+\end{table}
+
+The constant $\Lambda(\nu)$ tends to $-\infty$ as $\nu\to-1/2$, has its maximum near $\nu\approx0.8$, and decreases for $\nu\ge1$. So the Vandermonde ladder of $SU(2)$ has $\Lambda_{m+1}<\Lambda_m$ on the computed range. Larger values are $\Lambda(12)\approx-4.136$, $\Lambda(16)\approx-4.820$, $\Lambda(20)\approx-5.488$, $\Lambda(32)\approx-7.427$.
+
+\begin{conjecture}
+$\Lambda(\nu)/\nu\to-1/8$. Heuristic: with $t=-a\nu$ and $y=\nu\eta$, the phase $\log(1-x^2)-ax^2+i\eta x$ has a coalescence of imaginary saddles if and only if $a\le 1/8$. Without such a coalescence, the passage to the oscillatory regime is a Stokes crossover, and that crossover produces non-real zeros.
+\end{conjecture}
+
+\section{\texorpdfstring{Lee-Yang at $t=0$ outside the Bessel cases}{Lee-Yang at t=0 outside the Bessel cases}}\label{sec:parity}
+An earlier draft conjectured a parity phenomenon from a real-axis scan in double precision, claiming that Lee-Yang holds at $t=0$ for $U(3)$, $U(5)$, $SU(6)$, $Sp(3)$, $SO(6)$, $O(3)$, $O(5)$, $O(7)$. That conjecture is false, and we withdraw it. A real-axis scan only detects zeros close to $i\mathbb{R}$. An argument-principle count does not have this limitation. We counted the zeros of $M_G$ in the box $0.05<\operatorname{Re}z<8$, $0.3<\operatorname{Im}z<30$ in double precision, with $6000$ points per edge and phase increments below $0.1$. The counts were:
+\begin{itemize}
+\item $0$ zeros for the Bessel cases $U(1)$, $SO(2)$ and $SU(2)=Sp(1)$, which are Lee-Yang by P\'olya;
+\item $9,16,16,17,18,9,18,27$ zeros for $U(3),U(5),SU(6),Sp(3),SO(6),O(3),O(5),O(7)$ respectively;
+\item $9,18,18,9$ zeros for $U(2),U(4),SO(4),O(2)$.
+\end{itemize}
+For example, $M_{U(3)}$ vanishes at $z=2.43173376546421+3.39167545641948\,i$. This was computed to $40$ digits with the Bessel determinant. Direct quadrature over the torus, with no determinant formula, gives $|M_{U(3)}|<10^{-15}$ there, against $0.6$ at a nearby point. Off-axis zeros of $M_{O(3)}$, for example at $1.45695033667374+2.08253246063189\,i$, are confirmed the same way by the one-dimensional Weyl integral. These counts agree with the complex coupling zeros tabulated by Damgaard and Heller \cite{DH93} for $U(N)$. For $U(3)$ the failure is rigorous (Proposition~\ref{prop:odd}). For the other groups in the second item it is numerical, because the simple Laguerre test $F'^2-FF''$ stays positive on the real axis there. The earlier double precision values $\Lambda(SO(6))\approx-1.153$, $\Lambda(O(3))\approx-2.382$ and $\Lambda(Sp(3))\approx-2.898$ only tracked real-axis collisions, so they are withdrawn. Numerically these constants are positive. Among all groups we tested, Lee-Yang at $t=0$ holds only in the Bessel cases. The double precision estimate $\Lambda(O(2))\approx0.541$ stands, with the certified bound $\Lambda(O(2))>1/5$.
+
+\section{Verification}
+The rational certificates and identities use only exact fractions. All $48$ checks pass, and the abstract syntax tree audit finds no floating point. Items Z9 to Z12 cover Lemma~\ref{lem:centro}, Propositions~\ref{prop:fact} and \ref{prop:odd}, the direct Weyl-integration cross-checks and Lemma~\ref{lem:hess}. A 50 digit multiprecision run gives the tables above; values are stable between 50 and 70 digits. A test suite of $15$ tests passes with warnings treated as errors. Lean 4.36.0 proves $22$ statements with no sorry and only the standard axioms. These are the Laguerre inequality for real-rooted polynomials, the certificate logic, the algebraic core of Theorem~\ref{thm:center}, Proposition~\ref{prop:half}, the scaling law, Lemma~\ref{lem:centro} together with its $2n\times2n$ Toeplitz form, and the identities of Lemma~\ref{lem:hess}. The Weyl integration formula, the Morse-Bott lemma and Bessel function facts are used as classical inputs and are not formalized.
+
+\section{Relation to prior work}
+The Gaussian-tilt operator $e^{tx^2}$ as a universal factor preserving real zeros goes back to P\'olya \cite{Polya27}, together with the reality of the zeros of $\int_{-1}^1(1-x^2)^{\nu-1/2}e^{iyx}dx\propto J_\nu(y)/y^\nu$. The monotonicity in $t$ is de Bruijn's \cite{dB50}, the finiteness of $\Lambda$ is Newman's \cite{New76}, and $\Lambda\ge0$ for the Riemann $\Xi$ function is due to Rodgers and Tao \cite{RT20}. For surveys see \cite{DR11,NW20}. The Bessel determinant formulas for $\int e^{z\operatorname{Re}\Tr U}dU$ over the classical groups are classical; for $SO(2n+1)$ we use the form in \cite[Thm.~2.2]{BR}. Proposition~\ref{prop:fact} is a special case of \cite[Cor.~2.4]{BR}, and our contribution there is only the elementary proof. Damgaard and Heller \cite{DH93} computed the zeros of the Gross-Witten partition function $\det[I_{j-k}]$ for $N\le10$ in the complex coupling plane. Their tables already show zeros off the imaginary axis for $U(N)$, $N\ge2$, which is the $t=0$ failure of Lee-Yang for $U(N)$. Our certificates for $U(2)$ and $U(4)$ make that failure rigorous, and Section~\ref{sec:parity} records our own independent count. As far as we could determine, the following are new: de Bruijn-Newman constants of Haar trace laws as such; the center obstruction (Theorem~\ref{thm:center}), including $\Lambda(SO(2n+1))=+\infty$; the positive constants $\Lambda(U(2))>3/4$ and $\Lambda(O(2))>1/5$; the certified bounds on $\Lambda(\nu)$; and Proposition~\ref{prop:half}. Moment formulas for traces are as in \cite{DS94}.
+
+\begin{thebibliography}{99}
+\bibitem{BR} J.~Baik and E.~M.~Rains, Algebraic aspects of increasing subsequences, Duke Math.\ J.\ 109 (2001), no.~1, 1-65. doi:10.1215/S0012-7094-01-10911-3. arXiv:math/9905083.
+\bibitem{dB50} N.~G.~de Bruijn, The roots of trigonometric integrals, Duke Math.\ J.\ 17 (1950), 197-226. doi:10.1215/S0012-7094-50-01720-0.
+\bibitem{DH93} P.~H.~Damgaard and U.~M.~Heller, On spin and matrix models in the complex plane, Nucl.\ Phys.\ B 410 (1993), 494-520. doi:10.1016/0550-3213(93)90526-U. arXiv:hep-lat/9307016.
+\bibitem{DS94} P.~Diaconis and M.~Shahshahani, On the eigenvalues of random matrices, J.\ Appl.\ Probab.\ 31A (1994), 49-62. doi:10.1017/S0021900200106989.
+\bibitem{DR11} D.~K.~Dimitrov and P.~K.~Rusev, Zeros of entire Fourier transforms, East J.\ Approx.\ 17 (2011), no.~1, 1-108.
+\bibitem{New76} C.~M.~Newman, Fourier transforms with only real zeros, Proc.\ Amer.\ Math.\ Soc.\ 61 (1976), 245-251. doi:10.1090/S0002-9939-1976-0434982-5.
+\bibitem{NW20} C.~M.~Newman and W.~Wu, Constants of de Bruijn-Newman type in analytic number theory and statistical physics, Bull.\ Amer.\ Math.\ Soc.\ 57 (2020), 595-614. doi:10.1090/bull/1668.
+\bibitem{Polya27} G.~P\'olya, \"Uber trigonometrische Integrale mit nur reellen Nullstellen, J.\ reine angew.\ Math.\ 158 (1927), 6-18. doi:10.1515/crll.1927.158.6.
+\bibitem{RT20} B.~Rodgers and T.~Tao, The de Bruijn-Newman constant is non-negative, Forum Math.\ Pi 8 (2020), e6. doi:10.1017/fmp.2020.6.
+\end{thebibliography}
+\end{document}
